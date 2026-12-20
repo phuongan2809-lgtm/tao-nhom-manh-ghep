@@ -1,0 +1,150 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chia nhóm mảnh ghép</title>
+<style>
+*{box-sizing:border-box}body{margin:0;text-align:center;color:#143267;font:18px 'Times New Roman',serif;background:radial-gradient(ellipse at center,#fff9,transparent 70%),linear-gradient(#acd9ff,#ebf8ff);background-attachment:fixed}button,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #c6dcf4;padding:10px 15px;border-radius:14px;max-width:100%}button{font-weight:bold;box-shadow:0 3px #1941841a;cursor:pointer;transition:.16s}button:hover{translate:0 -2px;filter:brightness(.96)}button:active{translate:0 2px}header,nav,.tools{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:13px 3%;background:#ffffffc9}header button{background:transparent;border:0;padding:9px;box-shadow:none}svg{vertical-align:middle}header svg{margin-right:6px}.sq{background:white;border-radius:50%}.sq svg{margin:0}main{padding:14px 1.5%}footer{padding:7px;color:#3d618a}#hero{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:calc(100svh - 118px);gap:clamp(16px,3vh,36px)}h1,h2{margin:0}h1{font-size:clamp(32px,5vw,86px);letter-spacing:-.035em;text-shadow:0 3px white;color:#12367b}.stats{display:flex;align-items:center;background:#ffffffbd;border:2px solid white;padding:12px 0;border-radius:22px;box-shadow:0 6px 22px #347dc116;font-weight:bold;font-size:clamp(16px,1.6vw,25px)}.stats span{padding:0 2vw}.stats span+span{border-left:1px solid #bfd6ec}.stats b{font-size:1.35em;color:#1758d3}.primary{background:#205beb;color:white;border:1px solid #194bc4;box-shadow:0 4px #133f9c}.start{padding:13px 40px;font-size:clamp(21px,2vw,34px);border-radius:60px;box-shadow:inset 0 3px #ffffff42,0 6px #103eaf,0 15px 28px #2264c338}.art{width:min(90vw,85vh,800px);overflow:visible;filter:drop-shadow(0 12px 7px #23569429)}.art,aside{animation:float 3s infinite alternate ease-in-out}@keyframes float{to{translate:0 -9px}}aside{position:fixed;z-index:-1;opacity:.4;color:white}aside svg{width:16vw;height:auto}.board{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1vw;margin:16px auto}.group{background:#ffffffb3;padding:7px;border:2px solid white;border-radius:20px;box-shadow:0 6px 16px #305da51a}.cap{background:var(--c);border-radius:14px;padding:8px 2px;font-size:clamp(18px,1.65vw,32px);font-weight:bold}.cap small{display:block;font-size:.73em;font-weight:400}.card{background:color-mix(in srgb,var(--c) 21%,white);border:1px solid var(--c);border-radius:12px;display:flex;align-items:center;gap:7px;padding:6px;margin-top:7px;min-height:clamp(65px,10vh,128px);font-size:clamp(18px,1.62vw,36px);font-weight:bold;text-align:left;overflow-wrap:anywhere;box-shadow:0 2px 2px #1733730d}.card b{display:grid;place-items:center;background:var(--c);border-radius:50%;width:2em;height:2em;flex:none}.card span{flex:1}.large .card{font-size:clamp(23px,2.1vw,42px)}.large header,.large footer{display:none}.support{font-size:17px;margin-top:6px;background:#fff8cf;border-radius:10px;padding:5px}.tools{margin-top:15px}.tools button{font-size:17px}dialog{border:none;border-radius:24px;color:inherit;padding:24px;width:min(620px,95vw);box-shadow:0 20px 70px #11295240}dialog::backdrop{background:#1429526b;backdrop-filter:blur(4px)}dialog h2{margin-bottom:16px}dialog p{text-align:left;line-height:1.45;margin:10px 0}dialog button{margin:4px}.line{display:flex;gap:8px;align-items:center;margin:5px 0}.line input[type=text]{flex:1;min-width:0;padding:6px}textarea{width:100%;height:100px}#toast{position:fixed;bottom:12%;left:50%;transform:translateX(-50%);border-radius:24px;background:#102f70;color:white;font-weight:bold;padding:14px 23px;pointer-events:none;z-index:20}#clock{font-size:32px;font-weight:bold;font-variant-numeric:tabular-nums}#clock.big{font-size:72px}#skip{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);z-index:12}.busy .tools{display:none}#printout,[hidden]{display:none!important}
+@media(max-width:950px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}header{justify-content:center}nav{gap:4px}header button{font-size:16px;padding:6px}.stats b{display:block}.stats span{flex:1}.stats{width:95%}#hero{min-height:70svh}.art{width:96vw}.group{padding:4px}.card{font-size:17px;gap:4px}.start{padding:12px 20px}}@media(max-width:510px){.board{grid-template-columns:1fr}.card{min-height:48px;font-size:20px}nav svg{display:none}.sq svg{display:inline}h1{font-size:8vw}}
+@media print{body>*:not(#printout){display:none!important}#printout{display:block!important}table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:5px;border:1px solid #789}body{background:white}}
+@media(min-width:951px) and (max-height:860px){header{padding:6px 2%}main{padding:6px 1.5%}.board{margin:8px 0}.tools{margin-top:8px}.card{min-height:9.2vh;padding:4px;font-size:clamp(17px,1.53vw,24px)}.cap{padding:4px 0}.tools button{padding:8px 12px}#hero{min-height:calc(100svh - 108px)}}
+
+.peerBtn{color:#134e49;background:#d5fff3;border-color:#6bbfa5}
+.peerSet{margin:9px 1px;padding:8px;background:white;border-radius:14px;border:1px solid #cddff6;font-weight:bold}
+.peerSet strong{display:block;font-size:1.2em;color:#1554ba;margin-bottom:6px}
+.peerSet div{text-align:left;line-height:1.3;padding:2px 6px;overflow-wrap:anywhere}
+.peerSet b{background:var(--c);display:inline-block;text-align:center;border-radius:8px;padding:2px 6px;margin-right:6px}
+.criteria{font-size:1.05em;margin:8px auto;line-height:1.5}
+@media(min-width:951px){
+body:not(.large) .first .card{min-height:8.3vh;padding:4px 7px;font-size:clamp(17px,1.48vw,34px);margin-top:5px}
+body:not(.large) .second .card{font-size:clamp(16px,1.4vw,32px);min-height:10.6vh;gap:5px;padding:4px}
+.second .cap{font-size:clamp(17px,1.42vw,30px)}
+.second .cap svg{width:1.15em}.second .group{padding:5px}
+.peerSet{font-size:clamp(16px,1.32vw,28px)}
+}
+@media(min-width:951px) and (max-width:1200px){.second .cap svg{display:none}.second .card{flex-direction:column;text-align:center}.tools button{font-size:15px;padding:8px}.board{gap:6px}}
+@media(min-width:951px) and (max-height:800px){.peerSet{padding:4px;margin:5px 0}.peerSet strong{margin:0}.peerSet div{padding:1px 2px}.criteria{font-size:17px;line-height:1.25}.board{margin:6px 0}.tools{margin-top:7px}}
+#preview{padding:8px;color:#1e5097;background:#edf6ff;border-radius:12px;margin-top:7px;line-height:1.35}.pick{display:inline-block;background:#eaf4ff;padding:10px 15px;border-radius:12px;cursor:pointer;font-weight:bold}#brand{font-size:19px}.start{padding-block:22px}.support{overflow-wrap:anywhere}
+</style>
+<div id="sky"></div><header><button id="brand" onclick="home()"></button><nav></nav></header><main></main><footer>Giáo viên Đỗ Nguyễn Phương An</footer><dialog></dialog><div id="toast" hidden></div><section id="printout"></section>
+<script>
+const defaults=["Phạm Duy Anh", "Nguyễn Mộc Quỳnh Anh", "Phạm Quỳnh Anh", "Nguyễn Thị Ngọc Ánh", "Thái Linh Đan", "Nguyễn Khánh Đăng", "Lương Triệu Bảo Hân", "Trần Việt Hào", "Lê Gia Khang", "Đinh Thái An Khôi", "Nguyễn Tấn Lộc", "Bùi Vũ Hà My", "Nguyễn Khả My", "Nguyễn Minh Châu Nhi", "Lê Gia Phúc", "Trần Huỳnh Thiên Phước", "Châu Lê Khánh Phương", "Nguyễn Hồng Quốc", "Trần Minh Thái", "Phạm Ngọc Anh Thư", "Nguyễn Bảo Trân", "Nguyễn Ngọc Cát Tường", "Lê Bảo Uyên"];
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],main=$('main'),dlg=$('dialog'),colors=['#ff938c','#ffb366','#68dbac','#79baff'],letters='ABCD',key='ll-jigsaw-four-v1-'+defaults.length;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;')
+const paths=['M3 5h3m4 0h11M3 12h3m4 0h11M3 19h3m4 0h11','M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4 3q-1 0-1 2m0 3h.1','M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q6 7 0 14','M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6','M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6']
+const icon=i=>`<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${paths[i]}"/></svg>`
+const piece='<svg viewBox="0 0 100 100" width="32" height="32"><path fill="currentColor" d="M8 25H35C19 -5 76 -5 60 25H85V50C115 34 115 91 85 75V97H60C76 67 19 67 35 97H8V75C38 91 38 34 8 50Z"/></svg>'
+$('#brand').innerHTML=piece+'THCS – THPT Lê Lợi'
+const btn=(label,fn,cls='')=>`<button class="${cls}" onclick="${fn}">${label}</button>`
+let state={names:defaults,abs:[],log:[],current:null,sound:true},busy=false,round=0,ctx,timeout;
+try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{}
+if(defaults.length){
+const old=defaults[3].replace('Á','A')
+function correct(names){if(names?.length===defaults.length&&names.every((n,i)=>n===defaults[i]||i===3&&n===old)){names[3]=defaults[3];return true}}
+correct(state.names)
+for(let c of [...state.log,state.current])if(c&&correct(c.names))for(let p of [...c.g.flat(),...c.helpers])if(p.id===3&&p.name===old)p.name=defaults[3]
+}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{toast('Không lưu được lịch sử. Hãy tải kết quả về máy.')}}
+function toast(t){clearTimeout(timeout);$('#toast').hidden=false;$('#toast').innerHTML=t;timeout=setTimeout(()=>$('#toast').hidden=true,2200)}
+function audio(){try{ctx??=new AudioContext();ctx.resume()}catch{}}
+function tone(hz=600,d=.11){if(!state.sound||!ctx)return;let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hz;g.gain.value=.065;g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+d);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+d)}
+function nav(){$('nav').innerHTML=btn(icon(0)+'Danh sách học sinh','roster()')+btn(icon(1)+'Lịch sử','logs()')+btn(icon(2)+'Hướng dẫn','help()')+`<button class="sq" title="${state.sound?'Tắt':'Bật'} âm thanh" onclick="state.sound=!state.sound;audio();tone();save();nav()">${icon(state.sound?3:5)}</button><button class="sq" title="Toàn màn hình" onclick="full()">${icon(4)}</button>`}
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('Hãy mở trong trình duyệt và nhấn F11.')}}nav()
+for(let [x,y,r] of [[-3,19,-23],[85,13,18],[4,72,24],[81,76,-23]])$('#sky').innerHTML+=`<aside style="left:${x}%;top:${y}%;rotate:${r}deg">${piece}</aside>`
+function art(){
+let s='<svg class="art" viewBox="-75 -42 550 172">'
+for(let [x,y,c] of [[-36,43,'#ffbd26'],[94,-20,'#5d9dfa'],[315,-25,'#ffbf2d'],[434,79,'#ff827c'],[178,120,'#55c6af']])s+=`<path fill="${c}" transform="translate(${x} ${y})" d="M0 -14 Q2 -2 13 0 Q2 2 0 14 Q-2 2 -13 0 Q-2 -2 0 -14"/>`
+for(let j of [8,0])colors.forEach((c,i)=>{
+let d='M0 0H100'+(i==3?'V100':'V32C100 42 122 23 122 50S100 58 100 68V100')+'H0'+(i?'V68C0 58 22 77 22 50S0 42 0 32V0':'V0')+'Z'
+s+=`<g transform="translate(${i*100} ${j})"><path d="${d}" fill="${c}" stroke="${j?'#385991':'white'}" stroke-width="4" stroke-linejoin="round"/>`
+if(j)s+='<path d="'+d+'" opacity=".2" fill="#173374"/>'
+else s+=`<path d="M10 8H90" stroke="white" stroke-opacity=".42" stroke-width="5" stroke-linecap="round"/><g fill="#182f59" transform="translate(${i===0?-5:0} 0)"><ellipse cx="40" cy="47" rx="4" ry="6"/>${i==1||i==3?'<path d="M65 49l8-5" stroke="#182f59" stroke-width="4" stroke-linecap="round"/>':'<ellipse cx="70" cy="47" rx="4" ry="6"/>'}<path d="M47 58Q55 70 63 58" stroke="#182f59" stroke-width="3" stroke-linecap="round" fill="${i%2?'none':'#182f59'}"/><g fill="#ff6677" opacity=".6"><ellipse cx="34" cy="59" rx="7" ry="4"/><ellipse cx="76" cy="59" rx="7" ry="4"/></g></g>`
+s+='</g>'
+});return s+'</svg>'}
+const present=()=>state.names.map((name,id)=>({name,id})).filter(p=>!state.abs.includes(p.id))
+function home(){if(busy)return;round=0;stopClock();document.body.className='';let n=present().length;main.innerHTML=`<div id="hero"><div><h1>CHIA NHÓM MẢNH GHÉP</h1></div>${art()}<div class="stats"><span><b>${n}</b> học sinh</span><span><b>${Math.min(n,4)}</b> nhóm chuyên gia</span><span><b>${Math.ceil(n/4)}</b> nhóm mảnh ghép</span></div>${btn('<svg width="28" height="28" viewBox="0 0 28 28"><path fill="white" d="M4 1L26 14 4 27Z"/></svg>　BẮT ĐẦU CHIA NHÓM','draw()','primary start')}${state.current?btn('Tiếp tục lượt đã lưu →','show(state.current.r)'):''}</div>`}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function split(list,prev){
+let n=list.length,k=Math.min(n,4),g;
+do{let pool=shuffle(list.slice());g=Array.from({length:k},(_,i)=>shuffle(pool.splice(0,Math.floor(n/k)+(i<n%k))).map((p,j)=>({...p,a:i,b:j+1,code:letters[i]+(j+1)})))}while(n>1&&prev&&g.flat().map(p=>p.id).join()==prev.flat().map(p=>p.id).join())
+let flat=g.flat();if(new Set(flat.map(p=>p.id)).size!==n||flat.length!==n||new Set(flat.map(p=>p.code)).size!==n)throw Error('Danh sách không hợp lệ');return g}
+function groups(g,r){return r===1?g:g[0].map((_,i)=>g.map(a=>a[i]).filter(Boolean))}
+const missing=g=>g.map((a,i)=>a.length<g[0].length?i:-1).filter(i=>i>=0)
+function draw(){if(busy)return;let list=present();if(!list.length)return roster();audio();stopClock();let g=split(list,state.current?.g||state.log[0]?.g);state.current={g,time:Date.now(),r:1,helpers:[],names:state.names,abs:state.abs};state.log.unshift(state.current);show(1,true)}
+function colsFor(n){return Math.ceil(n/Math.ceil(n/6))}
+function show(r,animate=false){
+if(busy)return;audio();let c=state.current,g=c.g,two=r===2,m=missing(g),sets=groups(g,r),old={}
+if(animate&&two)all('.card').forEach(e=>old[e.id]=e.getBoundingClientRect())
+round=c.r=r;state.log=state.log.map(x=>x.time===c.time?c:x);save()
+main.innerHTML=`<h2>VÒNG ${r} – NHÓM ${two?'MẢNH GHÉP':'CHUYÊN GIA'}</h2>
+<div class="board ${two?"second":"first"}" style="--n:${colsFor(sets.length)}">${sets.map((a,i)=>`<div class="group"><div class="cap" style="--c:${two?'#c8e4ff':colors[i]}">${piece} Nhóm ${two?i+1:letters[i]}<small>${a.length} thành viên</small></div>${a.map(p=>`<div class="card" id="p${p.id}" data-b="${p.b}" style="--c:${colors[p.a]}"><b>${p.code}</b><span>${esc(p.name)}</span></div>`).join('')}${two&&i===sets.length-1&&m.length?`<div class="support">Thiếu chuyên gia ${m.map(i=>letters[i]).join(', ')}${c.helpers.length?'<br><b>★ Chuyên gia hỗ trợ</b>'+c.helpers.map(p=>'<br>'+p.code+' · '+esc(p.name)).join(''):''}</div>`:''}</div>`).join('')}</div>
+<div class="tools">${btn('⌂ Trang chủ','home()')+btn('↻ Chia lại','draw()')+(!two?btn('Kiểm tra chéo','peerView()','peerBtn'):'')+btn(two?'← Xem nhóm chuyên gia':'Chuyển sang nhóm mảnh ghép →',two?'show(1)':'show(2,true)','primary')+(two&&m.length?btn(c.helpers.length?'Chọn lại hỗ trợ':'★ Chọn chuyên gia hỗ trợ','support()'):'')+btn(document.body.classList.contains('large')?'Thu nhỏ':'Phóng to',"document.body.classList.toggle('large');show(round)")+btn('Lưu kết quả','exportsMenu()')}</div><div class="tools" id="timer"></div>`
+clockUI();window.scrollTo(0,0);if(animate)move(two,old)}
+function pairs(a){
+let chunks=[]
+for(let j=0;j<a.length;){let n=a.length-j===3?3:2;chunks.push(a.slice(j,j+n));j+=n}
+return chunks}
+function peerView(){
+let g=state.current.g
+main.innerHTML=`<h2>KIỂM TRA CHÉO</h2>
+<div class="criteria">Hai bạn đổi lượt nói và nghe (↔). Với nhóm ba, hãy nói cho bạn tiếp theo nghe (→).</div>
+<div class="board" style="--n:${g.length}">${g.map((a,i)=>`<div class="group" style="--c:${colors[i]}"><div class="cap">Nhóm ${letters[i]}</div>${pairs(a).map(t=>`<div class="peerSet"><strong>${t.length===1?'Luyện cùng giáo viên':t.length===2?t[0].code+' ↔ '+t[1].code:t.concat(t[0]).map(p=>p.code).join(' → ')}</strong>${t.map(p=>'<div><b>'+p.code+'</b>'+esc(p.name)+'</div>').join('')}</div>`).join('')}</div>`).join('')}</div>
+<div class="criteria"><b>Góp ý cho bạn</b>　① Kể đủ ý　 ② Phát âm rõ　 ③ Tự nói mà không nhìn bài viết</div>
+<div class="tools">${btn('← Nhóm chuyên gia','show(1)')+btn('Chuyển sang nhóm mảnh ghép →','fromPeer()','primary')+btn('Đặt 3 phút','setTime(180)')}</div><div class="tools" id="timer"></div>`
+clockUI();window.scrollTo(0,0)}
+function fromPeer(){show(1);show(2,true)}
+function support(){let c=state.current;c.helpers=missing(c.g).map(i=>shuffle(c.g[i].filter(p=>c.g[i].length===1||!c.helpers.some(h=>h.id===p.id)))[0]);tone();show(2)}
+let tasks=[],animations=[]
+function later(fn,ms){tasks.push(setTimeout(fn,ms))}
+function move(two,old){
+busy=true;document.body.classList.add('busy');$('header').inert=true
+main.insertAdjacentHTML('beforeend','<button class="primary" id="skip" onclick="finish()">Bỏ qua hiệu ứng →</button>')
+let step=Math.min(1350,Math.floor(8100/state.current.g[0].length)),pace=Math.min(300,Math.floor(7200/state.current.g.flat().length));let cards=all('.card'),rect=cards.map(e=>e.getBoundingClientRect()),perm=shuffle(rect.slice())
+function delta(a,b){return 'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px)'}
+cards.forEach((e,i)=>{
+let b=rect[i],at=two?old[e.id]:perm[i],start=delta(at,b),delay=two?(+e.dataset.b-1)*step+250:1750+cards.slice().sort((a,b)=>a.dataset.b-b.dataset.b).indexOf(e)*pace
+if(!two){
+let frames=Array.from({length:6},(_,j)=>({transform:delta(perm[(i+j*3)%cards.length],b),background:'#fff'}));frames.push({transform:start,background:'#fff'});e.spinFrames=frames;animations.push(e.querySelector('b').animate([{opacity:0,transform:'scale(.1)'},{opacity:1,transform:'scale(1.2)'},{opacity:1,transform:'scale(1)'}],{delay:delay+440,duration:320,fill:'backwards'}))}
+let anim=e.animate([{transform:start,opacity:two?.48:1},{transform:start+' scale(1.06)',opacity:1,offset:.22,boxShadow:'0 0 0 4px #215cec'},{transform:'none',opacity:1}],{delay,duration:two?1020:560,fill:'backwards'})
+
+animations.push(anim);if(!two)animations.push(e.animate(e.spinFrames,{duration:1750}));later(()=>{e.style.position='relative';e.style.zIndex=3;if(!two||i===cards.findIndex(k=>k.dataset.b===e.dataset.b))tone(365+80*e.dataset.b)},delay);later(()=>e.style.zIndex=1,delay+(two?1050:600))
+})
+if(!two)for(let i=0;i<16;i++)later(()=>tone(210+i*22,.07),100*i)
+later(finish,two?Math.max(6000,step*(state.current.g[0].length-1)+1450):Math.max(8100,2450+pace*cards.length))}
+function finish(){if(!busy)return;tasks.forEach(clearTimeout);tasks=[];animations.forEach(a=>a.cancel());animations=[];busy=false;document.body.classList.remove('busy');$('header').inert=false;$('#skip').remove();all('.card').forEach(e=>e.style.zIndex='');toast('CHIA NHÓM THÀNH CÔNG!');[523,659,784,1046].forEach((h,i)=>setTimeout(()=>tone(h,.32),i*108))
+for(let i=0;i<55;i++){let e=document.createElement('i');e.style.cssText='position:fixed;top:-14px;width:9px;height:14px;pointer-events:none;background:'+colors[i%4]+';left:'+Math.random()*98+'%';document.body.append(e);e.animate([{transform:'none'},{transform:'translateY(99vh) rotate(680deg)',opacity:0}],1200+Math.random()*1500).onfinish=()=>e.remove()}}
+function modal(t,html){dlg.innerHTML='<button style="float:right;padding:4px 10px" onclick="dlg.close()" aria-label="Đóng">×</button><h2>'+t+'</h2>'+html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function help(){modal('Cách tổ chức',`<p>1. Vào <b>Danh sách học sinh</b> và tích vào ô Vắng nếu cần. Bấm <b>Bắt đầu chia nhóm</b> để quay.</p><p>2. Mỗi nhóm chuyên gia cùng tìm hiểu một bức tranh. Các em nhớ chữ cái và số của mình, ví dụ A3.</p><p>3. Bấm <b>Kiểm tra chéo</b>. Từng em kể lại nội dung tranh cho bạn nghe, nhận góp ý rồi đổi lượt. Với nhóm ba, người đứng trước mũi tên nói cho người đứng sau nghe.</p><p>4. Bấm <b>Chuyển sang nhóm mảnh ghép</b>. Các bạn cùng số về chung một nhóm để kể lại câu chuyện. A3 sẽ về nhóm 3.</p><p>5. Nếu nhóm cuối thiếu người, bấm <b>Chọn chuyên gia hỗ trợ</b>. Các bạn được đánh dấu sao đến giúp sau khi hoàn thành phần chia sẻ ở nhóm mình.</p><p>Web chia đều học sinh có mặt vào 4 nhóm A, B, C, D. Nếu có dư, mỗi nhóm nhận thêm một em theo thứ tự từ A. Nếu dưới 4 em, mỗi em là một nhóm chuyên gia. Chia lại sẽ tạo lượt mới. Lịch sử được lưu trên trình duyệt này nếu thiết bị cho phép. Khi đăng web công khai, dùng bản trống trong phần Danh sách học sinh.</p>`)}
+let draft
+function roster(names=state.names,abs=state.abs){draft=names.slice();modal('Danh sách học sinh',`<b id="count"></b><div id="preview"></div><div style="max-height:34vh;overflow:auto;margin:10px 0">${names.map((n,i)=>`<div class="line">${i+1}<input type="text" aria-label="Họ tên ${i+1}" value="${esc(n)}"><label><input type="checkbox" onchange="countNow()" ${abs.includes(i)?'checked':''}> Vắng</label></div>`).join('')}</div>${btn('Lưu danh sách','commit()','primary')+btn('Khôi phục mặc định','roster(defaults,[])')}<p>Dán danh sách mới, mỗi dòng một tên, hoặc chọn tệp TXT (tối đa 60 em). Bấm <b>Nạp danh sách</b>, kiểm tra rồi bấm <b>Lưu danh sách</b>.</p><textarea placeholder="Dán danh sách vào đây"></textarea><label class="pick">Chọn tệp TXT<input hidden type="file" accept=".txt" onchange="this.files[0]?.text().then(t=>$('textarea').value=t)"></label>${btn('Nạp danh sách','loadText()')}<hr>${btn('Tải bản HTML trống để đăng công khai','blank()')}<p>Bản trống không kèm tên học sinh hoặc lịch sử.</p>`);countNow()}
+function countNow(){
+let n=draft.length-all('.line :checked').length
+$('#count').textContent=n+' / '+draft.length+' học sinh có mặt'
+let k=Math.min(4,n),m=Math.ceil(n/4),extra=n%4
+$('#preview').innerHTML=n?k+' nhóm chuyên gia · '+Array.from({length:k},(_,i)=>letters[i]+' ('+(Math.floor(n/4)+(i<extra))+')').join(' · ')+'<br>'+m+' nhóm mảnh ghép · '+Array.from({length:m},(_,i)=>Math.min(4,n-i*4)).join(' – ')+(extra&&n>4?'<br>Nhóm '+m+' cần hỗ trợ từ '+letters.slice(extra).split('').join(', ')+'.':n<4?'<br>Chưa đủ 4 em để lập 4 nhóm chuyên gia.':''):'Chưa có học sinh tham gia.'
+}
+function loadText(){let n=$('textarea').value.split(/\n/).map(s=>s.trim().replace(/^\d+[.)\s]+/,'')).filter(Boolean);if(!n.length||n.length>60)return alert('Vui lòng nhập từ 1 đến 60 tên.');roster(n,[])}
+function commit(){let n=all('.line input[type=text]').map(e=>e.value.trim()),a=all('.line input[type=checkbox]').flatMap((e,i)=>e.checked?[i]:[]);if(n.some(s=>!s)||n.length===a.length)return alert('Hãy điền đủ tên và chọn ít nhất một em có mặt.');state.names=n;state.abs=a;state.current=null;save();dlg.close();home()}
+function blank(){let doc=document.documentElement.cloneNode(true);for(let s of ['main','dialog','#printout','#sky','nav','#brand','#toast'])doc.querySelector(s).replaceChildren();doc.querySelector('dialog').removeAttribute('open');doc.querySelector('#toast').hidden=true;doc.querySelector('body').className='';doc.querySelectorAll('body>i').forEach(e=>e.remove());let js=doc.querySelector('script');js.textContent=js.textContent.replace(/^const defaults=.*;$/m,'const defaults=[];');download(new Blob(['<!doctype html>'+doc.outerHTML],{type:'text/html'}),'index.html')}
+function logs(){modal('Lịch sử chia nhóm',state.log.length?state.log.map((x,i)=>`<p>${new Date(x.time).toLocaleString('vi-VN')} · ${x.g.flat().length} học sinh ${btn('Vòng 1','restore('+i+',1)')+btn('Vòng 2','restore('+i+',2)')}</p>`).join('')+btn('Xóa lịch sử',"if(confirm('Xóa tất cả lượt đã lưu?')){state.log=[];state.current=null;save();dlg.close();home()}"):'Chưa có lượt chia nhóm.')}
+function restore(i,r){let c=state.current=state.log[i];state.names=c.names;state.abs=c.abs;dlg.close();stopClock();show(r)}
+let seconds=300,left=300,end=0,interval
+function stopClock(){clearInterval(interval);end=0;left=seconds}
+function clockUI(){$('#timer').innerHTML=btn('◷ Chọn giờ','choose()')+'<span id="clock" onclick="this.classList.toggle(\'big\')"></span>'+btn(end?'Tạm dừng':left<seconds&&left?'Tiếp tục':'Bắt đầu','toggle()')+btn('Đặt lại','stopClock();clockUI()')+btn('Phóng to giờ',"$('#clock').classList.toggle('big')");tick()}
+function choose(){modal('Thời gian thảo luận',[1,2,3,5,7,10].map(n=>btn(n+' phút','setTime('+n*60+')')).join('')+'<p>Phút <input id="min" type="number" min="0" max="180" value="3"> Giây <input id="sec" type="number" min="0" max="59" value="0"></p>'+btn('Áp dụng',"setTime(60*Number($('#min').value)+Number($('#sec').value))",'primary'))}
+function setTime(s){if(!Number.isInteger(s)||s<=0||s>10800)return alert('Chọn thời lượng từ 1 giây đến 180 phút.');seconds=s;stopClock();dlg.close();clockUI()}
+function toggle(){audio();if(end){clearInterval(interval);end=0}else{end=Date.now()+(left||seconds)*1000;interval=setInterval(tick,150)}clockUI()}
+function tick(){if(end)left=Math.max(0,Math.ceil((end-Date.now())/1000));let t=$('#clock');t.textContent=[Math.floor(left/60),left%60].map(x=>String(x).padStart(2,'0')).join(':');t.style.color=left<=10?'#c01429':'';if(end&&!left){clearInterval(interval);end=0;clockUI();toast('Hết giờ!');[0,300,600].forEach(d=>setTimeout(()=>tone(880,.5),d))}}
+function download(blob,name){let link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
+function exportsMenu(){modal('Lưu kết quả',btn('PNG vòng 1','png(1)')+btn('PNG vòng 2','png(2)')+btn('CSV cho Excel','csv()')+btn('Sao chép','copyText()')+btn('In / Lưu PDF','paper()')+'<p>Ảnh hiển thị mã chuyên gia và nhóm mảnh ghép. Bản in và CSV gồm cả hai vòng.</p>')}
+function rows(){let c=state.current;return [['STT lớp','Họ tên','Chuyên gia','Số','Mã','Nhóm mảnh ghép','Hỗ trợ nhóm'],...c.g.flat().map(p=>[p.id+1,p.name,letters[p.a],p.b,p.code,p.b,c.helpers.some(h=>h.id===p.id)?c.g[0].length:''])]}
+function csv(){download(new Blob(['\ufeff'+rows().map(row=>row.map(v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}),'Chia-nhom.csv')}
+async function copyText(){let s=rows().map(a=>a.join('\t')).join('\n');try{await navigator.clipboard.writeText(s);dlg.close();toast('Đã sao chép')}catch{modal('Nhấn Ctrl + C để sao chép','<textarea></textarea>');$('textarea').value=s;$('textarea').select()}}
+function paper(){$('#printout').innerHTML='<h2>CHIA NHÓM MẢNH GHÉP</h2>'+new Date(state.current.time).toLocaleString('vi-VN')+'<table>'+rows().map(a=>'<tr>'+a.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table>';dlg.close();window.print()}
+function png(r){
+let c=state.current,sets=groups(c.g,r),canvas=document.createElement('canvas');canvas.width=3200;let columns=colsFor(sets.length),block=200+220*sets[0].length;canvas.height=460+block*Math.ceil(sets.length/columns);let x=canvas.getContext('2d'),w=3080/columns
+function rect(a,b,width,h,color){x.fillStyle=color;x.beginPath();x.roundRect(a,b,width,h,28);x.fill()}
+function label(t,a,b,size,width=3020){x.font='bold '+size+'px Times New Roman';x.textAlign='center';x.fillStyle='#142f62';x.fillText(t,a,b,width)}
+rect(0,0,3200,canvas.height,'#e6f5ff');label(r===1?'VÒNG 1 – NHÓM CHUYÊN GIA':'VÒNG 2 – NHÓM MẢNH GHÉP',1600,128,86);label(new Date(c.time).toLocaleString('vi-VN')+'   •   Chữ cái chỉ nhóm chuyên gia, chữ số chỉ nhóm mảnh ghép',1600,211,43)
+sets.forEach((a,i)=>{let l=70+i%columns*w,top=Math.floor(i/columns)*block;rect(l,top+270,w-20,130,r===1?colors[i]:'#b3d8ff');label('Nhóm '+(r===1?letters[i]:i+1),l+w/2-10,top+356,62);a.forEach((p,j)=>{let y=top+435+220*j;rect(l,y,w-20,202,'white');rect(l+12,y+48,112,106,colors[p.a]);label(p.code,l+68,y+118,47);let words=p.name.split(' '),k=Math.ceil(words.length/2);[words.slice(0,k),words.slice(k)].forEach((s,z)=>label(s.join(' '),l+w/2+50,y+88+z*58,49,w-172))})})
+if(c.helpers.length)label('Hỗ trợ nhóm '+setsForLast(c)+' • '+c.helpers.map(p=>p.code+' '+p.name).join('   /   '),1600,canvas.height-80,54)
+canvas.toBlob(b=>download(b,'Nhom-vong-'+r+'.png'))}
+function setsForLast(c){return c.g[0].length}
+home()
+</script></html>
